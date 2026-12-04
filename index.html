@@ -1,29 +1,403 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Taha Nawfal | Portfolio</title>
-    <style>
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            background-color: #0f172a;
-            color: #f8fafc;
-            text-align: center;
-        }
-        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-        p { color: #94a3b8; font-size: 1.2rem; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taha Nawfal</title>
+  <meta name="description" content="Data Engineer">
+
+  <!-- Preview card when the link is shared (LinkedIn, WhatsApp, etc.) -->
+  <meta property="og:site_name" content="Taha Nawfal">
+  <meta property="og:title" content="Taha Nawfal">
+  <meta property="og:description" content="Data Engineer">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tahanawfal.com/">
+  <meta property="og:image" content="https://tahanawfal.carrd.co/assets/images/card.jpg?v=a5c66574">
+  <link rel="canonical" href="https://tahanawfal.com/">
+
+  <!-- Font: Inter (same as the Carrd site) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;700&display=swap" rel="stylesheet">
+
+  <!-- Hides sections until they scroll into view (only when JavaScript is on) -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    /* ===== Colors and sizes: change them here ===== */
+    :root {
+      --bg: #f2f2f2;        /* page background */
+      --text: #404040;      /* main text */
+      --accent: #00838f;    /* teal ring around the photo */
+      --card: #ffffff;      /* buttons and tiles */
+      --overlay: rgba(40, 40, 40, 0.55); /* darkens project images so white text is readable */
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 2;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 72px 24px 40px;
+    }
+
+    section { margin-bottom: 80px; }
+
+    svg.icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ===== Hero ===== */
+    .avatar {
+      width: 174px;
+      height: 174px;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    h1, .section-title {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin: 28px 0 16px;
+    }
+    .section-title { margin-top: 0; }
+
+    .intro { margin: 0 0 32px; }
+
+    /* ===== Buttons ===== */
+    .links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 60px;
+      padding: 0 22px;
+      background: var(--card);
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+    .btn-inline { display: inline-flex; }
+
+    /* ===== Project cards ===== */
+    .project {
+      border-radius: 24px;
+      padding: 56px 48px;
+      margin-bottom: 28px;
+      color: #fff;
+      background-color: #555;
+      /* Each card sets its own --img in the HTML below */
+      background-image: linear-gradient(var(--overlay), var(--overlay)), var(--img);
+      background-size: cover;
+      background-position: center;
+    }
+    .project h2 {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin: 0 0 16px;
+    }
+    .project p { margin: 0 0 28px; }
+
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 52px;
+      padding: 0 22px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-light:hover { background: rgba(255, 255, 255, 0.32); }
+
+    /* ===== Certificates ===== */
+    .certs {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .certs a {
+      display: block;
+      aspect-ratio: 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--card);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .certs a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+    .certs img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ===== Contact ===== */
+    .socials {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .socials a {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: var(--card);
+      font-weight: 600;
+      line-height: 1.6;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .socials a:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      font-size: 14px;
+    }
+    footer .btn { margin: 0 auto 16px; width: max-content; gap: 10px; height: 48px; }
+
+    /* ===== Scroll-in animation ===== */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .js .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ===== Phones ===== */
+    @media (max-width: 600px) {
+      .wrap { padding: 48px 18px 32px; }
+      h1, .section-title { font-size: 32px; }
+      .links { grid-template-columns: 1fr; }
+      .project { padding: 36px 24px; border-radius: 18px; }
+      .project h2 { font-size: 28px; }
+      .certs { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
 </head>
-<body>
-    <div>
-        <h1>طه نوفل | Taha Nawfal</h1>
-        <p>الموقع قيد الإنشاء والتطوير...</p>
-    </div>
+
+<body id="top">
+  <main class="wrap">
+
+    <!-- ===== Hero ===== -->
+    <section class="reveal">
+      <div class="avatar">
+        <!-- Your photo: replace the src with images/profile.jpg once you add it to the repo -->
+        <img src="https://tahanawfal.carrd.co/assets/images/image02.jpg?v=a5c66574" alt="Photo of Taha Nawfal" width="166" height="166">
+      </div>
+
+      <h1>Hi, I'm Taha Nawfal</h1>
+
+      <p class="intro">
+        As a Performance Officer at Van Steel, I leverage my skills in SQL, Python, and Tableau to automate data collection,
+        transformation, and visualization, supporting strategic decision-making for sales and commercial teams. I hold
+        certifications in Data Analytics and Visualization from Google, IBM, and Microsoft in addition to my communication
+        engineering background. In my spare time, I've undertaken personal projects, analyzing trends in US data jobs,
+        marriage and divorce rates in Iraq, movie datasets, and strategy game statistics. I'm eager to build on this
+        foundation as a Junior Data Engineer.
+      </p>
+
+      <ul class="links">
+        <li>
+          <a class="btn" href="#projects">My Projects
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="btn" href="https://drive.google.com/file/d/1yP3SyeIH_EkEir4UDbpHCDDaG3LcVK0i/view" target="_blank" rel="noopener">My Resume
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="btn" href="#cert">Certificates
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="btn" href="#contact">Contact Me
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <!-- To add a project: copy one <article> block, then change the image, title, text and link. -->
+    <section id="projects">
+      <h2 class="section-title reveal">My Projects</h2>
+
+      <article class="project reveal" style="--img: url('https://tahanawfal.carrd.co/assets/images/container01.jpg?v=a5c66574')">
+        <h2>Changing Patterns of Marriage and Divorce in Iraq</h2>
+        <p>Using Excel and Power BI, analyzing marriage and divorce trends in Iraq to reveal insights into the numbers and their implications for Iraqi society.</p>
+        <a class="btn-light" href="https://mavenshowcase.com/project/7173" target="_blank" rel="noopener">View Project
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </article>
+
+      <article class="project reveal" style="--img: url('https://tahanawfal.carrd.co/assets/images/container06.jpg?v=a5c66574')">
+        <h2>Unraveling the World of Movies</h2>
+        <p>Conducting analysis of movies using Microsoft SQL and Tableau, combining data from the IMDB database and Letterboxd watched movies lists to gain insights into movie details, crews, and viewing habits.</p>
+        <a class="btn-light" href="https://mavenshowcase.com/project/7795" target="_blank" rel="noopener">View Project
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </article>
+
+      <article class="project reveal" style="--img: url('https://tahanawfal.carrd.co/assets/images/container03.jpg?v=a5c66574')">
+        <h2>Kingdoms' Ranks</h2>
+        <p>Examining kingdom power and ranking trends in KVK events in the Rise of Kingdoms strategy game, utilizing data from 1,093 rankings to explore power, tiers, efficiency, and KP factors for a deeper understanding of kingdom performance and dynamics during competitive battles.</p>
+        <a class="btn-light" href="https://docs.google.com/spreadsheets/d/1DlQFIkFYxvTKWwhEd3pwCERS8hZe22kiZNkM49Gg5B4/edit?usp=sharing" target="_blank" rel="noopener">View Project
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </article>
+
+      <article class="project reveal" style="--img: url('https://tahanawfal.carrd.co/assets/images/container02.jpg?v=a5c66574')">
+        <h2>Trends in US Data Jobs</h2>
+        <p>Analyzing data job postings across the United States using Python to uncover trends in job demand, skill requirements, and salary ranges, providing insights about data roles.</p>
+        <a class="btn-light" href="https://github.com/tahanawfal/Data_Analytics_Project" target="_blank" rel="noopener">View Project
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </article>
+
+      <article class="project reveal" style="--img: url('https://tahanawfal.carrd.co/assets/images/container08.jpg?v=a5c66574')">
+        <h2>Additional Projects</h2>
+        <p>Dive into an array of projects hosted on Tableau, demonstrating a wide range of analytical techniques and insights beyond the main showcased work.</p>
+        <a class="btn-light" href="https://public.tableau.com/app/profile/tahanawfal/vizzes" target="_blank" rel="noopener">View Projects
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </article>
+    </section>
+
+    <!-- ===== Certificates ===== -->
+    <!-- Badge images load from Carrd for now. Save them in an images/ folder and update each src to keep them after Carrd. -->
+    <section id="cert" class="reveal">
+      <h2 class="section-title">My Certificates</h2>
+      <ul class="certs">
+        <li><a href="https://learn.dataexpert.io/certification/tahanawfal/yt-bootcamp-completion" target="_blank" rel="noopener" title="Data Expert.io Data Engineering Boot Camp: Community Edition">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/a8b9837c.png?v=a5c66574" alt="Data Expert.io Data Engineering Boot Camp: Community Edition" loading="lazy"></a></li>
+        <li><a href="https://www.coursera.org/account/accomplishments/badge/b3Tsupz9T6m07Lqc_a-pow" target="_blank" rel="noopener" title="IBM Data Engineering Professional Certificate">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/d59563e1.png?v=a5c66574" alt="IBM Data Engineering Professional Certificate" loading="lazy"></a></li>
+        <li><a href="https://www.credly.com/badges/937eb6fb-2f52-49d6-b1d5-8ae7ad97220d/" target="_blank" rel="noopener" title="McKinsey.org Forward Program">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/85e63b01.png?v=a5c66574" alt="McKinsey.org Forward Program" loading="lazy"></a></li>
+        <li><a href="https://www.credly.com/badges/0bf79870-fdda-477d-9372-06cd5aea2565/public_url" target="_blank" rel="noopener" title="Google Advanced Data Analytics Specialization">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/28aa3869.jpg?v=a5c66574" alt="Google Advanced Data Analytics Specialization" loading="lazy"></a></li>
+        <li><a href="https://www.credly.com/badges/b1b29f7a-343a-42b7-8a81-68539d4bcc0e/public_url" target="_blank" rel="noopener" title="Microsoft Power BI Data Analyst Professional">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/8d49406d.jpg?v=a5c66574" alt="Microsoft Power BI Data Analyst Professional" loading="lazy"></a></li>
+        <li><a href="https://www.credly.com/badges/3cda4dcb-e803-4cf4-b4d3-aa3a3e2414d9/public_url" target="_blank" rel="noopener" title="Google Data Analytics Specialization">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/77d75d60.jpg?v=a5c66574" alt="Google Data Analytics Specialization" loading="lazy"></a></li>
+        <li><a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Accenture%20North%20America/hzmoNKtzvAzXsEqx8_Accenture%20North%20America_6TXfgeKYJYCaQD3z6_1696357153192_completion_certificate.pdf" target="_blank" rel="noopener" title="Data Analytics and Visualization Job Simulation (Accenture)">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/6952aa82.jpg?v=a5c66574" alt="Data Analytics and Visualization Job Simulation (Accenture)" loading="lazy"></a></li>
+        <li><a href="https://re-coded.thinkific.com/certificates/armnfqe66q" target="_blank" rel="noopener" title="Introduction to Data (Re:Coded)">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/17a9083e.jpg?v=a5c66574" alt="Introduction to Data (Re:Coded)" loading="lazy"></a></li>
+        <li><a href="https://drive.google.com/file/d/1hkrcc2qmcFTYCEZQaR1ftIUnZ_wwFgWx/view?usp=sharing" target="_blank" rel="noopener" title="Wikidata Training">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/c521e2df.png?v=a5c66574" alt="Wikidata Training" loading="lazy"></a></li>
+        <li><a href="https://makers.thinkific.com/certificates/zbx2i4s4zg" target="_blank" rel="noopener" title="Building Graphic Design Careers">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/0f56cd54.jpg?v=a5c66574" alt="Building Graphic Design Careers" loading="lazy"></a></li>
+      </ul>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="reveal">
+      <h2 class="section-title">My Contact</h2>
+      <p>You can use the following links to reach out to me or stay in touch:</p>
+
+      <a class="btn btn-inline" href="mailto:tahanawfal@proton.me">tahanawfal@proton.me
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      </a>
+
+      <ul class="socials">
+        <li><a href="https://linkedin.com/in/tahanawfal" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/tahanawfal" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://public.tableau.com/app/profile/tahanawfal" target="_blank" rel="noopener">Tableau</a></li>
+        <li><a href="https://leetcode.com/u/tahanawfal/" target="_blank" rel="noopener">LeetCode</a></li>
+        <li><a href="https://www.credly.com/users/tahanawfal" target="_blank" rel="noopener">Credly</a></li>
+      </ul>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+      <a class="btn" href="#top">Top
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      </a>
+      <p>&copy; Taha Nawfal</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // Fade each section in the first time it scrolls into view
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
 </body>
 </html>
