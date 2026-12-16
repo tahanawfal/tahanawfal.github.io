@@ -129,15 +129,29 @@
 
     /* ===== Project cards ===== */
     .project {
+      position: relative;
+      overflow: hidden;      /* hides the extra image above and below the card */
+      isolation: isolate;    /* keeps the image layer behind the text, inside this card */
       border-radius: 24px;
       padding: 56px 48px;
       margin-bottom: 28px;
       color: #fff;
       background-color: #555;
+    }
+    /* The image sits on its own layer, 60px taller than the card at top and bottom.
+       The script at the end of the page moves it (--shift) as you scroll, so it drifts
+       slower than the card: the "window" effect from the Carrd site. */
+    .project::before {
+      content: "";
+      position: absolute;
+      inset: -60px 0;
+      z-index: -1;
       /* Each card sets its own --img in the HTML below */
       background-image: linear-gradient(var(--overlay), var(--overlay)), var(--img);
       background-size: cover;
       background-position: center;
+      transform: translate3d(0, var(--shift, 0px), 0);
+      will-change: transform;
     }
     .project h2 {
       font-size: 40px;
@@ -173,6 +187,7 @@
       gap: 12px;
     }
     .certs a {
+      position: relative;
       display: block;
       aspect-ratio: 1;
       border-radius: 16px;
@@ -190,38 +205,34 @@
       object-fit: cover;
       display: block;
     }
+    /* Certificate name: hidden until hover, then shown on frosted (blurred) glass */
+    .cert-name {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: hidden;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.7);
+      -webkit-backdrop-filter: blur(6px); /* Safari */
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .certs a:hover .cert-name,
+    .certs a:focus-visible .cert-name { opacity: 1; }
 
     /* ===== Contact ===== */
     .contact-card {
       background: var(--card);
       border-radius: 24px;
       padding: 40px;
-    }
-
-    /* "Open to work" pill with a softly pulsing green dot */
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 16px;
-      padding: 4px 14px;
-      border-radius: 999px;
-      background: #e6f4ea;
-      color: #1e6b34;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.8;
-    }
-    .status .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #2e9e4f;
-      animation: pulse 2s ease-out infinite;
-    }
-    @keyframes pulse {
-      0%   { box-shadow: 0 0 0 0 rgba(46, 158, 79, 0.5); }
-      100% { box-shadow: 0 0 0 8px rgba(46, 158, 79, 0); }
     }
 
     .contact-text { margin: 0 0 28px; }
@@ -315,7 +326,6 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .js .reveal { opacity: 1; transform: none; transition: none; }
-      .status .dot { animation: none; }
     }
 
     /* ===== Phones ===== */
@@ -326,6 +336,7 @@
       .project { padding: 36px 24px; border-radius: 18px; }
       .project h2 { font-size: 28px; }
       .certs { grid-template-columns: repeat(3, 1fr); }
+      .cert-name { padding: 5px; font-size: 11px; line-height: 1.3; }
       .contact-card { padding: 28px 22px; border-radius: 18px; }
       /* Seven equal columns, so all icons stay on one row even on narrow phones */
       .socials { display: grid; grid-template-columns: repeat(7, minmax(0, 48px)); gap: 6px; }
@@ -431,26 +442,36 @@
     <section id="cert" class="reveal">
       <h2 class="section-title">My Certificates</h2>
       <ul class="certs">
-        <li><a href="https://learn.dataexpert.io/certification/tahanawfal/yt-bootcamp-completion" target="_blank" rel="noopener" title="Data Expert.io Data Engineering Boot Camp: Community Edition">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/a8b9837c.png?v=a5c66574" alt="Data Expert.io Data Engineering Boot Camp: Community Edition" loading="lazy"></a></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/badge/b3Tsupz9T6m07Lqc_a-pow" target="_blank" rel="noopener" title="IBM Data Engineering Professional Certificate">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/d59563e1.png?v=a5c66574" alt="IBM Data Engineering Professional Certificate" loading="lazy"></a></li>
-        <li><a href="https://www.credly.com/badges/937eb6fb-2f52-49d6-b1d5-8ae7ad97220d/" target="_blank" rel="noopener" title="McKinsey.org Forward Program">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/85e63b01.png?v=a5c66574" alt="McKinsey.org Forward Program" loading="lazy"></a></li>
-        <li><a href="https://www.credly.com/badges/0bf79870-fdda-477d-9372-06cd5aea2565/public_url" target="_blank" rel="noopener" title="Google Advanced Data Analytics Specialization">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/28aa3869.jpg?v=a5c66574" alt="Google Advanced Data Analytics Specialization" loading="lazy"></a></li>
-        <li><a href="https://www.credly.com/badges/b1b29f7a-343a-42b7-8a81-68539d4bcc0e/public_url" target="_blank" rel="noopener" title="Microsoft Power BI Data Analyst Professional">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/8d49406d.jpg?v=a5c66574" alt="Microsoft Power BI Data Analyst Professional" loading="lazy"></a></li>
-        <li><a href="https://www.credly.com/badges/3cda4dcb-e803-4cf4-b4d3-aa3a3e2414d9/public_url" target="_blank" rel="noopener" title="Google Data Analytics Specialization">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/77d75d60.jpg?v=a5c66574" alt="Google Data Analytics Specialization" loading="lazy"></a></li>
-        <li><a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Accenture%20North%20America/hzmoNKtzvAzXsEqx8_Accenture%20North%20America_6TXfgeKYJYCaQD3z6_1696357153192_completion_certificate.pdf" target="_blank" rel="noopener" title="Data Analytics and Visualization Job Simulation (Accenture)">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/6952aa82.jpg?v=a5c66574" alt="Data Analytics and Visualization Job Simulation (Accenture)" loading="lazy"></a></li>
-        <li><a href="https://re-coded.thinkific.com/certificates/armnfqe66q" target="_blank" rel="noopener" title="Introduction to Data (Re:Coded)">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/17a9083e.jpg?v=a5c66574" alt="Introduction to Data (Re:Coded)" loading="lazy"></a></li>
-        <li><a href="https://drive.google.com/file/d/1hkrcc2qmcFTYCEZQaR1ftIUnZ_wwFgWx/view?usp=sharing" target="_blank" rel="noopener" title="Wikidata Training">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/c521e2df.png?v=a5c66574" alt="Wikidata Training" loading="lazy"></a></li>
-        <li><a href="https://makers.thinkific.com/certificates/zbx2i4s4zg" target="_blank" rel="noopener" title="Building Graphic Design Careers">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/0f56cd54.jpg?v=a5c66574" alt="Building Graphic Design Careers" loading="lazy"></a></li>
+        <li><a href="https://learn.dataexpert.io/certification/tahanawfal/yt-bootcamp-completion" target="_blank" rel="noopener">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/a8b9837c.png?v=a5c66574" alt="" loading="lazy">
+          <span class="cert-name">Data Expert.io Data Engineering Boot Camp: Community Edition</span></a></li>
+        <li><a href="https://www.coursera.org/account/accomplishments/badge/b3Tsupz9T6m07Lqc_a-pow" target="_blank" rel="noopener">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/d59563e1.png?v=a5c66574" alt="" loading="lazy">
+          <span class="cert-name">IBM Data Engineering Professional Certificate</span></a></li>
+        <li><a href="https://www.credly.com/badges/937eb6fb-2f52-49d6-b1d5-8ae7ad97220d/" target="_blank" rel="noopener">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/85e63b01.png?v=a5c66574" alt="" loading="lazy">
+          <span class="cert-name">McKinsey.org Forward Program</span></a></li>
+        <li><a href="https://www.credly.com/badges/0bf79870-fdda-477d-9372-06cd5aea2565/public_url" target="_blank" rel="noopener">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/28aa3869.jpg?v=a5c66574" alt="" loading="lazy">
+          <span class="cert-name">Google Advanced Data Analytics Specialization</span></a></li>
+        <li><a href="https://www.credly.com/badges/b1b29f7a-343a-42b7-8a81-68539d4bcc0e/public_url" target="_blank" rel="noopener">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/8d49406d.jpg?v=a5c66574" alt="" loading="lazy">
+          <span class="cert-name">Microsoft Power BI Data Analyst Professional</span></a></li>
+        <li><a href="https://www.credly.com/badges/3cda4dcb-e803-4cf4-b4d3-aa3a3e2414d9/public_url" target="_blank" rel="noopener">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/77d75d60.jpg?v=a5c66574" alt="" loading="lazy">
+          <span class="cert-name">Google Data Analytics Specialization</span></a></li>
+        <li><a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Accenture%20North%20America/hzmoNKtzvAzXsEqx8_Accenture%20North%20America_6TXfgeKYJYCaQD3z6_1696357153192_completion_certificate.pdf" target="_blank" rel="noopener">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/6952aa82.jpg?v=a5c66574" alt="" loading="lazy">
+          <span class="cert-name">Data Analytics and Visualization Job Simulation (Accenture)</span></a></li>
+        <li><a href="https://re-coded.thinkific.com/certificates/armnfqe66q" target="_blank" rel="noopener">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/17a9083e.jpg?v=a5c66574" alt="" loading="lazy">
+          <span class="cert-name">Introduction to Data (Re:Coded)</span></a></li>
+        <li><a href="https://drive.google.com/file/d/1hkrcc2qmcFTYCEZQaR1ftIUnZ_wwFgWx/view?usp=sharing" target="_blank" rel="noopener">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/c521e2df.png?v=a5c66574" alt="" loading="lazy">
+          <span class="cert-name">Wikidata Training</span></a></li>
+        <li><a href="https://makers.thinkific.com/certificates/zbx2i4s4zg" target="_blank" rel="noopener">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/0f56cd54.jpg?v=a5c66574" alt="" loading="lazy">
+          <span class="cert-name">Building Graphic Design Careers</span></a></li>
       </ul>
     </section>
 
@@ -458,7 +479,6 @@
     <section id="contact" class="reveal">
       <h2 class="section-title">Get in Touch</h2>
       <div class="contact-card">
-        <p class="status"><span class="dot" aria-hidden="true"></span>Open to data engineering roles</p>
         <p class="contact-text">Have a role, a project or a data question in mind? Send me an email or connect with me on any of these platforms. I'd be glad to hear from you.</p>
 
         <ul class="socials">
@@ -504,6 +524,35 @@
     }, { threshold: 0.1 });
 
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Project images drift as you scroll (skipped if the visitor turned on "reduce motion")
+    const MAX_SHIFT = 60; // px; must match the 60px in .project::before
+    const cards = document.querySelectorAll('.project');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let ticking = false;
+
+    function moveImages() {
+      ticking = false;
+      const screenH = window.innerHeight;
+      cards.forEach((card) => {
+        const box = card.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > screenH) return; // off screen: nothing to do
+        // -1 when the card enters at the bottom, +1 when it leaves at the top
+        let progress = (screenH / 2 - (box.top + box.height / 2)) / ((screenH + box.height) / 2);
+        progress = Math.max(-1, Math.min(1, progress));
+        // At the bottom you see the lower part of the image, at the top the upper part
+        card.style.setProperty('--shift', (progress * MAX_SHIFT).toFixed(1) + 'px');
+      });
+    }
+    function onScroll() {
+      if (!ticking && !reduceMotion.matches) {
+        ticking = true;
+        requestAnimationFrame(moveImages); // at most once per screen refresh
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
   </script>
 </body>
 </html>
