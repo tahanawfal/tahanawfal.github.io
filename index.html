@@ -26,22 +26,40 @@
   <link rel="manifest" href="site.webmanifest">                     <!-- Android home screen -->
   <meta name="theme-color" content="#196d7e">
 
-  <!-- Font: Inter (same as the Carrd site) -->
+  <!-- Fonts (brand typography): Kufam for headings, IBM Plex Sans (+ Arabic) for body text, IBM Plex Mono for code.
+       Arabic and Mono files only download on pages that use them. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kufam:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 
   <!-- Hides sections until they scroll into view (only when JavaScript is on) -->
   <script>document.documentElement.classList.add('js');</script>
 
   <style>
-    /* ===== Colors and sizes: change them here ===== */
+    /* ===== Colors, fonts and sizes: change them here ===== */
     :root {
       --bg: #f2f2f2;        /* page background */
       --text: #404040;      /* main text */
       --accent: #196d7e;    /* brand colour: ring around the photo, hover colour */
       --card: #ffffff;      /* buttons and tiles */
-      --overlay: rgba(40, 40, 40, 0.55); /* darkens project images so white text is readable */
+      --color-heading: #002830; /* brand 900: headings */
+
+      /* Fonts */
+      --font-heading: 'Kufam', 'IBM Plex Sans Arabic', sans-serif;      /* headings and the name only */
+      --font-body: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif; /* everything else */
+      --font-mono: 'IBM Plex Mono', monospace;                          /* code */
+
+      /* Type scale: body is 17px, each size about 1.25x the one below.
+         clamp(smallest, grows with screen width, largest): 360px to 1200px wide screens */
+      --text-display: clamp(2.5rem, 2.1786rem + 1.4286vw, 3.25rem);     /* 40 → 52 px */
+      --text-h1:      clamp(2.0625rem, 1.8214rem + 1.0714vw, 2.625rem); /* 33 → 42 px */
+      --text-h2:      clamp(1.5rem, 1.4196rem + 0.3571vw, 1.6875rem);   /* 24 → 27 px */
+      --text-h3:      1.3125rem;  /* 21 px */
+      --text-lead:    1.3125rem;  /* 21 px */
+      --text-body:    1.0625rem;  /* 17 px */
+      --text-code:    0.9375rem;  /* 15 px */
+      --text-small:   0.875rem;   /* 14 px */
+      --text-label:   0.8125rem;  /* 13 px */
     }
 
     * { box-sizing: border-box; }
@@ -51,13 +69,28 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', sans-serif;
-      font-weight: 300;
-      font-size: 16px;
-      line-height: 2;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: var(--text-body);
+      line-height: 1.6;
     }
 
     a { color: inherit; }
+
+    /* Headings: Kufam, in brand 900. Never use Kufam for paragraphs. */
+    h1, h2, h3 {
+      font-family: var(--font-heading);
+      color: var(--color-heading);
+    }
+
+    /* Body text uses only 400, 500 and 600 (700 isn't loaded for Plex Sans) */
+    b, strong { font-weight: 600; }
+
+    code, pre { font-family: var(--font-mono); font-size: var(--text-code); }
+
+    /* Arabic and Kurdish text needs more line height and no letter spacing.
+       Neither font has an Arabic italic: use weight for emphasis instead. */
+    :lang(ar), :lang(ckb) { line-height: 1.8; letter-spacing: 0; }
 
     .wrap {
       max-width: 680px;
@@ -88,16 +121,29 @@
       display: block;
     }
 
-    h1, .section-title {
-      font-size: 40px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      margin: 28px 0 16px;
+    /* Your name in the hero: Display size */
+    h1 {
+      font-size: var(--text-display);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      margin: 28px 0 20px;
     }
-    .section-title { margin-top: 0; }
 
-    .intro { margin: 0 0 32px; }
+    /* Section titles: Heading 2 */
+    .section-title {
+      font-size: var(--text-h2);
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0 0 20px;
+    }
+
+    /* First paragraph under the hero: Lead */
+    .intro {
+      margin: 0 0 32px;
+      font-size: var(--text-lead);
+      line-height: 1.5;
+    }
 
     /* ===== Buttons ===== */
     .links {
@@ -118,7 +164,7 @@
       padding: 0 22px;
       background: var(--card);
       border-radius: 8px;
-      font-weight: 700;
+      font-weight: 600;
       text-decoration: none;
       transition: transform 0.2s, box-shadow 0.2s;
     }
@@ -128,54 +174,133 @@
     }
 
     /* ===== Project cards ===== */
-    .project {
-      position: relative;
-      overflow: hidden;      /* hides the extra image above and below the card */
-      isolation: isolate;    /* keeps the image layer behind the text, inside this card */
-      border-radius: 24px;
-      padding: 56px 48px;
+    /* Words on the left; the project's picture on the right, over the grey cuneiform columns.
+       Only the "View Project" button opens the project. */
+    .project-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 36%);
       margin-bottom: 28px;
-      color: #fff;
-      background-color: #555;
+      background: var(--card);
+      border-radius: 24px;
+      overflow: hidden;
     }
-    /* The image sits on its own layer, 60px taller than the card at top and bottom.
-       The script at the end of the page moves it (--shift) as you scroll, so it drifts
-       slower than the card: the "window" effect from the Carrd site. */
-    .project::before {
-      content: "";
-      position: absolute;
-      inset: -60px 0;
-      z-index: -1;
-      /* Each card sets its own --img in the HTML below */
-      background-image: linear-gradient(var(--overlay), var(--overlay)), var(--img);
-      background-size: cover;
-      background-position: center;
-      transform: translate3d(0, var(--shift, 0px), 0);
-      will-change: transform;
-    }
-    .project h2 {
-      font-size: 40px;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      margin: 0 0 16px;
-    }
-    .project p { margin: 0 0 28px; }
 
-    .btn-light {
+    .project-card__text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 24px 40px 40px;
+    }
+
+    /* Small label above the title, e.g. DATA ANALYTICS (Label style) */
+    .project-card__category {
+      margin: 0 0 6px;
+      font-size: var(--text-label);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      line-height: 1.4;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* Project title: Heading 3 */
+    .project-card__title {
+      margin: 0 0 12px;
+      font-size: var(--text-h3);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .project-card__desc { margin: 0 0 18px; }
+
+    /* Tools used: one icon per tool. Its name pops up above it on hover (from data-tip).
+       Icon files live in images/icons/. Until a tool's file is there, its name shows instead. */
+    .project-card__tools {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tool {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 40px;
+      border-radius: 20px;
+      background: var(--bg);
+    }
+    .tool img { display: block; width: 22px; height: 22px; }
+    .tool::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translate(-50%, 4px);
+      padding: 2px 10px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #fff;
+      font-size: var(--text-small);
+      font-weight: 500;
+      line-height: 1.6;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+    .tool:hover::after { opacity: 1; transform: translate(-50%, 0); }
+    /* No icon file yet: the tag shows the tool's name */
+    .tool--text { padding: 0 14px; font-size: var(--text-small); font-weight: 500; }
+    .tool--text img { display: none; }
+    .tool--text::before { content: attr(data-tip); }
+    .tool--text::after { display: none; }
+
+    /* The button that opens the project */
+    .project-card__btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      height: 52px;
-      padding: 0 22px;
+      height: 46px;
+      padding: 0 20px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.18);
+      background: var(--accent);
       color: #fff;
-      font-weight: 700;
+      font-weight: 600;
       text-decoration: none;
       transition: background 0.2s;
     }
-    .btn-light:hover { background: rgba(255, 255, 255, 0.32); }
+    .project-card__btn:hover { background: #015564; } /* one step darker teal */
+    .project-card__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    /* The picture side: grey cuneiform columns on the right edge, the picture on top of them */
+    .project-card__media {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 32px 32px 0;
+      background: url("images/brand/cuneiform-columns-grey-for-light-backgrounds.svg") right top / auto 100% no-repeat;
+    }
+    /* A picture whose drawing looks small can be enlarged on its own: style="--pic-scale: 1.25" */
+    .project-card__media img {
+      display: block;
+      width: calc(100% * var(--pic-scale, 1));
+      max-width: none;
+      height: auto;
+      max-height: calc(260px * var(--pic-scale, 1));
+      object-fit: contain;
+    }
+
+    /* A project with no picture yet: the words use the full width, the columns sit on the right */
+    .project-card--text-only { grid-template-columns: 1fr; }
+    .project-card--text-only .project-card__text {
+      padding-right: 120px;
+      background: url("images/brand/cuneiform-columns-grey-for-light-backgrounds.svg") right top / auto 100% no-repeat;
+    }
 
     /* ===== Certificates ===== */
     .certs {
@@ -215,8 +340,8 @@
       padding: 8px;
       overflow: hidden;
       text-align: center;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: var(--text-label);
+      font-weight: 600;
       line-height: 1.35;
       color: var(--text);
       background: rgba(255, 255, 255, 0.7);
@@ -281,8 +406,8 @@
       border-radius: 6px;
       background: var(--text);
       color: #fff;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: var(--text-small);
+      font-weight: 500;
       line-height: 1.5;
       white-space: nowrap;
       opacity: 0;
@@ -309,7 +434,7 @@
     /* ===== Footer ===== */
     footer {
       text-align: center;
-      font-size: 14px;
+      font-size: var(--text-small);
     }
     footer .btn { margin: 0 auto 16px; width: max-content; gap: 10px; height: 48px; }
 
@@ -331,10 +456,13 @@
     /* ===== Phones ===== */
     @media (max-width: 600px) {
       .wrap { padding: 48px 18px 32px; }
-      h1, .section-title { font-size: 32px; }
+      /* Heading sizes shrink on their own (clamp in :root), so no font sizes here */
       .links { grid-template-columns: 1fr; }
-      .project { padding: 36px 24px; border-radius: 18px; }
-      .project h2 { font-size: 28px; }
+      .project-card { grid-template-columns: 1fr; border-radius: 18px; }
+      .project-card__media { order: -1; padding: 28px 24px 0; } /* picture above the words */
+      .project-card__media img { width: auto; max-width: 100%; max-height: calc(200px * var(--pic-scale, 1)); }
+      .project-card__text { padding: 24px 22px 28px; }
+      .project-card--text-only .project-card__text { padding-right: 72px; }
       .certs { grid-template-columns: repeat(3, 1fr); }
       .cert-name { padding: 5px; font-size: 11px; line-height: 1.3; }
       .contact-card { padding: 28px 22px; border-radius: 18px; }
@@ -392,48 +520,94 @@
     </section>
 
     <!-- ===== Projects ===== -->
-    <!-- To add a project: copy one <article> block, then change the image, title, text and link. -->
+    <!-- To add a project: copy one <article> block, then change the label, title, text, tools, button link and picture.
+         Pictures go in images/thumbnails_of_projects/: no words in the picture, transparent background, WebP or PNG.
+         A drawing that looks small next to the others can be enlarged: style="--pic-scale: 1.25" on its <img>.
+         Tool icons go in images/icons/ (excel.svg, power-bi.svg, sql-server.svg ...). A tool whose file
+         isn't there yet shows its name instead, and switches to the icon once the file is added.
+         No picture yet? Add project-card--text-only to the article's class and leave out the picture block. -->
     <section id="projects">
       <h2 class="section-title reveal">My Projects</h2>
 
-      <article class="project reveal" style="--img: url('https://tahanawfal.carrd.co/assets/images/container01.jpg?v=a5c66574')">
-        <h2>Changing Patterns of Marriage and Divorce in Iraq</h2>
-        <p>Using Excel and Power BI, analyzing marriage and divorce trends in Iraq to reveal insights into the numbers and their implications for Iraqi society.</p>
-        <a class="btn-light" href="https://mavenshowcase.com/project/7173" target="_blank" rel="noopener">View Project
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
+      <article class="project-card reveal">
+        <div class="project-card__text">
+          <p class="project-card__category">Data analytics</p>
+          <h3 class="project-card__title">Changing Patterns of Marriage and Divorce in Iraq</h3>
+          <p class="project-card__desc">Using Excel and Power BI, analyzing marriage and divorce trends in Iraq to reveal insights into the numbers and their implications for Iraqi society.</p>
+          <ul class="project-card__tools" aria-label="Tools used">
+            <li class="tool" data-tip="Excel"><img src="images/icons/excel.svg" alt="Excel" width="22" height="22" onerror="this.parentElement.classList.add('tool--text')"></li>
+            <li class="tool" data-tip="Power BI"><img src="images/icons/power-bi.svg" alt="Power BI" width="22" height="22" onerror="this.parentElement.classList.add('tool--text')"></li>
+          </ul>
+          <a class="project-card__btn" href="https://mavenshowcase.com/project/7173" target="_blank" rel="noopener" aria-label="View Project: Changing Patterns of Marriage and Divorce in Iraq">View Project
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+        <div class="project-card__media">
+          <img src="images/thumbnails_of_projects/da_marriage_divorce_iraq.webp" alt="" width="620" height="640" loading="lazy">
+        </div>
       </article>
 
-      <article class="project reveal" style="--img: url('https://tahanawfal.carrd.co/assets/images/container06.jpg?v=a5c66574')">
-        <h2>Unraveling the World of Movies</h2>
-        <p>Conducting analysis of movies using Microsoft SQL and Tableau, combining data from the IMDB database and Letterboxd watched movies lists to gain insights into movie details, crews, and viewing habits.</p>
-        <a class="btn-light" href="https://mavenshowcase.com/project/7795" target="_blank" rel="noopener">View Project
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
+      <article class="project-card reveal">
+        <div class="project-card__text">
+          <p class="project-card__category">Data analytics</p>
+          <h3 class="project-card__title">Unraveling the World of Movies</h3>
+          <p class="project-card__desc">Conducting analysis of movies using Microsoft SQL and Tableau, combining data from the IMDB database and Letterboxd watched movies lists to gain insights into movie details, crews, and viewing habits.</p>
+          <ul class="project-card__tools" aria-label="Tools used">
+            <li class="tool" data-tip="SQL Server"><img src="images/icons/sql-server.svg" alt="SQL Server" width="22" height="22" onerror="this.parentElement.classList.add('tool--text')"></li>
+            <li class="tool" data-tip="Tableau"><img src="images/icons/tableau.svg" alt="Tableau" width="22" height="22" onerror="this.parentElement.classList.add('tool--text')"></li>
+          </ul>
+          <a class="project-card__btn" href="https://mavenshowcase.com/project/7795" target="_blank" rel="noopener" aria-label="View Project: Unraveling the World of Movies">View Project
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+        <div class="project-card__media">
+          <img src="images/thumbnails_of_projects/da_watched_movies.webp" alt="" width="541" height="640" loading="lazy">
+        </div>
       </article>
 
-      <article class="project reveal" style="--img: url('https://tahanawfal.carrd.co/assets/images/container03.jpg?v=a5c66574')">
-        <h2>Kingdoms' Ranks</h2>
-        <p>Examining kingdom power and ranking trends in KVK events in the Rise of Kingdoms strategy game, utilizing data from 1,093 rankings to explore power, tiers, efficiency, and KP factors for a deeper understanding of kingdom performance and dynamics during competitive battles.</p>
-        <a class="btn-light" href="https://docs.google.com/spreadsheets/d/1DlQFIkFYxvTKWwhEd3pwCERS8hZe22kiZNkM49Gg5B4/edit?usp=sharing" target="_blank" rel="noopener">View Project
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
+      <article class="project-card reveal">
+        <div class="project-card__text">
+          <p class="project-card__category">Data analytics</p>
+          <h3 class="project-card__title">Kingdoms' Ranks</h3>
+          <p class="project-card__desc">Examining kingdom power and ranking trends in KVK events in the Rise of Kingdoms strategy game, utilizing data from 1,093 rankings to explore power, tiers, efficiency, and KP factors for a deeper understanding of kingdom performance and dynamics during competitive battles.</p>
+          <ul class="project-card__tools" aria-label="Tools used">
+            <li class="tool" data-tip="Google Sheets"><img src="images/icons/google-sheets.svg" alt="Google Sheets" width="22" height="22" onerror="this.parentElement.classList.add('tool--text')"></li>
+          </ul>
+          <a class="project-card__btn" href="https://docs.google.com/spreadsheets/d/1DlQFIkFYxvTKWwhEd3pwCERS8hZe22kiZNkM49Gg5B4/edit?usp=sharing" target="_blank" rel="noopener" aria-label="View Project: Kingdoms' Ranks">View Project
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+        <div class="project-card__media">
+          <img style="--pic-scale: 1.25" src="images/thumbnails_of_projects/da_rok_kingdoms.webp" alt="" width="545" height="640" loading="lazy">
+        </div>
       </article>
 
-      <article class="project reveal" style="--img: url('https://tahanawfal.carrd.co/assets/images/container02.jpg?v=a5c66574')">
-        <h2>Trends in US Data Jobs</h2>
-        <p>Analyzing data job postings across the United States using Python to uncover trends in job demand, skill requirements, and salary ranges, providing insights about data roles.</p>
-        <a class="btn-light" href="https://github.com/tahanawfal/Data_Analytics_Project" target="_blank" rel="noopener">View Project
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
+      <article class="project-card reveal project-card--text-only">
+        <div class="project-card__text">
+          <p class="project-card__category">Data analytics</p>
+          <h3 class="project-card__title">Trends in US Data Jobs</h3>
+          <p class="project-card__desc">Analyzing data job postings across the United States using Python to uncover trends in job demand, skill requirements, and salary ranges, providing insights about data roles.</p>
+          <ul class="project-card__tools" aria-label="Tools used">
+            <li class="tool" data-tip="Python"><img src="images/icons/python.svg" alt="Python" width="22" height="22" onerror="this.parentElement.classList.add('tool--text')"></li>
+          </ul>
+          <a class="project-card__btn" href="https://github.com/tahanawfal/Data_Analytics_Project" target="_blank" rel="noopener" aria-label="View Project: Trends in US Data Jobs">View Project
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
       </article>
 
-      <article class="project reveal" style="--img: url('https://tahanawfal.carrd.co/assets/images/container08.jpg?v=a5c66574')">
-        <h2>Additional Projects</h2>
-        <p>Dive into an array of projects hosted on Tableau, demonstrating a wide range of analytical techniques and insights beyond the main showcased work.</p>
-        <a class="btn-light" href="https://public.tableau.com/app/profile/tahanawfal/vizzes" target="_blank" rel="noopener">View Projects
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </a>
+      <article class="project-card reveal project-card--text-only">
+        <div class="project-card__text">
+          <p class="project-card__category">Data analytics</p>
+          <h3 class="project-card__title">Additional Projects</h3>
+          <p class="project-card__desc">Dive into an array of projects hosted on Tableau, demonstrating a wide range of analytical techniques and insights beyond the main showcased work.</p>
+          <ul class="project-card__tools" aria-label="Tools used">
+            <li class="tool" data-tip="Tableau"><img src="images/icons/tableau.svg" alt="Tableau" width="22" height="22" onerror="this.parentElement.classList.add('tool--text')"></li>
+          </ul>
+          <a class="project-card__btn" href="https://public.tableau.com/app/profile/tahanawfal/vizzes" target="_blank" rel="noopener" aria-label="View Projects: Additional Projects">View Projects
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
       </article>
     </section>
 
@@ -524,35 +698,6 @@
     }, { threshold: 0.1 });
 
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-    // Project images drift as you scroll (skipped if the visitor turned on "reduce motion")
-    const MAX_SHIFT = 60; // px; must match the 60px in .project::before
-    const cards = document.querySelectorAll('.project');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let ticking = false;
-
-    function moveImages() {
-      ticking = false;
-      const screenH = window.innerHeight;
-      cards.forEach((card) => {
-        const box = card.getBoundingClientRect();
-        if (box.bottom < 0 || box.top > screenH) return; // off screen: nothing to do
-        // -1 when the card enters at the bottom, +1 when it leaves at the top
-        let progress = (screenH / 2 - (box.top + box.height / 2)) / ((screenH + box.height) / 2);
-        progress = Math.max(-1, Math.min(1, progress));
-        // At the bottom you see the lower part of the image, at the top the upper part
-        card.style.setProperty('--shift', (progress * MAX_SHIFT).toFixed(1) + 'px');
-      });
-    }
-    function onScroll() {
-      if (!ticking && !reduceMotion.matches) {
-        ticking = true;
-        requestAnimationFrame(moveImages); // at most once per screen refresh
-      }
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
   </script>
 </body>
 </html>
