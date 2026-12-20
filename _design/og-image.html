@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Share image source (images/og-image.png)</title>
+  <!--
+    This page is drawn at exactly 1200 x 630 and saved as images/og-image.png,
+    the picture LinkedIn, WhatsApp and others show when someone shares the site.
+    Folders starting with _ are not published by GitHub Pages, so this file stays private.
+
+    To make the PNG again after a change, run this in PowerShell from the repository folder:
+
+    & "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=10000 --user-data-dir="$env:TEMP\og-chrome" --screenshot="$PWD\images\og-image.png" "file:///$($PWD -replace '\\','/')/_design/og-image.html"
+
+    Then make the file smaller without losing quality (WhatsApp may skip pictures over about 300 KB):
+
+    python -c "from PIL import Image; Image.open('images/og-image.png').convert('RGB').save('images/og-image.png', optimize=True)"
+
+    Finally raise the ?v= number on the og:image line in index.html, so LinkedIn and WhatsApp fetch the new picture.
+  -->
+
+  <!-- Brand fonts: Kufam 700 for the name, IBM Plex Sans for the rest -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kufam:wght@700&family=IBM+Plex+Sans:wght@400;500&display=block" rel="stylesheet">
+
+  <style>
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+
+    .card {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: linear-gradient(172deg, #196D7E, #1E202A); /* brand teal fading to near-black */
+      color: #fff;
+      font-family: 'IBM Plex Sans', sans-serif;
+    }
+
+    /* The master mark, large and faint, on the right */
+    .bg-mark {
+      position: absolute;
+      left: 607px;
+      top: -127px;
+      width: 887px;
+      height: 887px;
+      opacity: 0.06;
+    }
+
+    /* Photo in a white ring: 340 px photo + 8 px ring, centred at (260, 315) */
+    .photo {
+      position: absolute;
+      left: 82px;
+      top: 137px;
+      width: 340px;
+      height: 340px;
+      border: 8px solid #fff;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* Words: centred on the same line as the photo */
+    .text {
+      position: absolute;
+      left: 500px;
+      top: 0;
+      height: 630px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .name {
+      margin: 0;
+      font: 700 80px/1 'Kufam', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .role {
+      margin: 18px 0 0;
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .rule {
+      width: 64px;
+      height: 4px;
+      margin: 26px 0 28px;
+      border-radius: 2px;
+      background: #6AB6C9; /* brand 300 */
+    }
+
+    /* Small 16-grid icon in brand 300 (the logo rule for deep teal), web address in white */
+    .url {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .url svg { width: 32px; height: 32px; fill: #6AB6C9; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <svg class="bg-mark" viewBox="0 0 1000 1000" aria-hidden="true">
+      <path fill="#fff" d="M 500 944.34 L 118.16 562.5 L 325 355.66 V 461.73 L 224.23 562.5 L 375 713.27 V 305.66 L 475 205.66 V 813.27 L 500 838.27 L 525 813.27 V 55.66 L 625 155.66 V 713.27 L 775.77 562.5 L 675 461.73 V 355.66 L 881.84 562.5 Z"/>
+    </svg>
+
+    <img class="photo" src="../images/profile.jpg" alt="">
+
+    <div class="text">
+      <h1 class="name">Taha Nawfal</h1>
+      <p class="role">Data Engineer</p>
+      <div class="rule"></div>
+      <div class="url">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7.5 15.5 L1 9 L4 6 V8 L3 9 L5 11 V5 L7 3 V13 H8 V1 L10 3 V11 L12 9 L11 8 V6 L14 9 Z"/></svg>
+        <span>tahanawfal.com</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

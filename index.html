@@ -3,28 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Taha Nawfal</title>
-  <meta name="description" content="Data Engineer">
+  <title>Taha Nawfal | Data Engineer</title>
+  <meta name="description" content="Taha Nawfal, data engineer and Performance Officer at Van Steel. Data projects in SQL, Python, Tableau and Power BI, and certificates from Google, IBM and Microsoft.">
+  <meta name="author" content="Taha Nawfal">
+  <link rel="canonical" href="https://tahanawfal.com/">
 
   <!-- Preview card when the link is shared (LinkedIn, WhatsApp, etc.) -->
   <meta property="og:site_name" content="Taha Nawfal">
-  <meta property="og:title" content="Taha Nawfal">
-  <meta property="og:description" content="Data Engineer">
-  <meta property="og:type" content="website">
+  <meta property="og:title" content="Taha Nawfal | Data Engineer">
+  <meta property="og:description" content="Data projects in SQL, Python, Tableau and Power BI, plus certificates from Google, IBM and Microsoft.">
+  <meta property="og:type" content="profile">
   <meta property="og:url" content="https://tahanawfal.com/">
-  <meta property="og:image" content="https://tahanawfal.com/images/og-image.png">
+  <meta property="og:image" content="https://tahanawfal.com/images/og-image.png?v=2"> <!-- source: _design/og-image.html. Raise v= after each new picture so sites fetch it again -->
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Taha Nawfal, Data Engineer">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://tahanawfal.com/">
 
   <!-- Icons made from the logo (brand colour #196D7E) -->
-  <link rel="icon" href="images/favicon.ico" sizes="any">          <!-- older browsers -->
+  <link rel="icon" href="images/favicon.ico" sizes="32x32">        <!-- older browsers (32x32, not "any", so Chrome picks the SVG) -->
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml"> <!-- sharp at any size, lighter teal in dark mode -->
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png"> <!-- iPhone home screen -->
   <link rel="manifest" href="site.webmanifest">                     <!-- Android home screen -->
   <meta name="theme-color" content="#196d7e">
+
+  <!-- Tells Google who this page is about (name, job, profiles). Keep it in step with the page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Taha Nawfal",
+    "url": "https://tahanawfal.com/",
+    "image": "https://tahanawfal.com/images/profile.jpg",
+    "jobTitle": "Performance Officer",
+    "worksFor": { "@type": "Organization", "name": "Van Steel" },
+    "knowsAbout": ["Data engineering", "Data analytics", "SQL", "Python", "Tableau", "Power BI"],
+    "sameAs": [
+      "https://linkedin.com/in/tahanawfal",
+      "https://github.com/tahanawfal",
+      "https://public.tableau.com/app/profile/tahanawfal",
+      "https://tahanawfal.substack.com/",
+      "https://leetcode.com/u/tahanawfal/"
+    ]
+  }
+  </script>
 
   <!-- Fonts (brand typography): Kufam for headings, IBM Plex Sans (+ Arabic) for body text, IBM Plex Mono for code.
        Arabic and Mono files only download on pages that use them. -->
@@ -32,17 +56,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kufam:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
 
-  <!-- Hides sections until they scroll into view (only when JavaScript is on) -->
+  <!-- Lets the CSS know JavaScript is on (used to hide sections until they scroll into view) -->
   <script>document.documentElement.classList.add('js');</script>
 
   <style>
     /* ===== Colors, fonts and sizes: change them here ===== */
     :root {
-      --bg: #f2f2f2;        /* page background */
-      --text: #404040;      /* main text */
-      --accent: #196d7e;    /* brand colour: ring around the photo, hover colour */
-      --card: #ffffff;      /* buttons and tiles */
+      --bg: #f2f2f2;            /* page background */
+      --text: #404040;          /* main text */
+      --muted: #5b6668;         /* quieter text: labels, notes */
+      --accent: #196d7e;        /* brand colour: buttons, links, ring around the photo */
+      --accent-dark: #015564;   /* one step darker teal, for hover */
+      --card: #ffffff;          /* buttons and tiles */
       --color-heading: #002830; /* brand 900: headings */
+      --line: rgba(0, 40, 48, 0.1);     /* thin borders */
+      --shadow: 0 6px 18px rgba(0, 40, 48, 0.08);
 
       /* Fonts */
       --font-heading: 'Kufam', 'IBM Plex Sans Arabic', sans-serif;      /* headings and the name only */
@@ -60,10 +88,16 @@
       --text-code:    0.9375rem;  /* 15 px */
       --text-small:   0.875rem;   /* 14 px */
       --text-label:   0.8125rem;  /* 13 px */
+
+      --header-height: 60px;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 16px); /* links to #projects etc. stop below the top bar */
+    }
 
     body {
       margin: 0;
@@ -73,9 +107,14 @@
       font-weight: 400;
       font-size: var(--text-body);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; }
+    img { max-width: 100%; }
+
+    /* One focus ring for keyboard users, everywhere */
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     /* Headings: Kufam, in brand 900. Never use Kufam for paragraphs. */
     h1, h2, h3 {
@@ -92,27 +131,136 @@
        Neither font has an Arabic italic: use weight for emphasis instead. */
     :lang(ar), :lang(ckb) { line-height: 1.8; letter-spacing: 0; }
 
+    /* The centred column everything sits in */
     .wrap {
       max-width: 680px;
       margin: 0 auto;
-      padding: 72px 24px 40px;
+      padding: 0 24px;
     }
+
+    /* Full-width strip around the hero: it trims the big faint logo at the screen's edge,
+       so the page never scrolls sideways on phones */
+    .hero-band { overflow: hidden; }
 
     section { margin-bottom: 80px; }
 
+    /* Line icons (arrows, file, mail...): drawn once in the sprite at the top of <body>, reused with <use> */
     svg.icon {
       width: 18px;
       height: 18px;
       flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
+    /* ===== Top bar: slides in once you scroll past the hero ===== */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 10;
+      background: rgba(242, 242, 242, 0.85);
+      -webkit-backdrop-filter: saturate(1.4) blur(12px); /* Safari */
+      backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid var(--line);
+      transition: transform 0.3s ease;
+    }
+    /* Hidden above the screen until JavaScript shows it (or a keyboard user tabs into it) */
+    .js .site-header { transform: translateY(-100%); }
+    .js .site-header.is-visible,
+    .js .site-header:focus-within { transform: none; }
+
+    .site-header__inner {
+      max-width: 680px;
+      height: var(--header-height);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: auto;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--color-heading);
+      text-decoration: none;
+    }
+    .brand svg { width: 24px; height: 24px; fill: var(--accent); }
+
+    .nav { display: flex; gap: 22px; }
+    .nav a {
+      position: relative;
+      font-size: var(--text-small);
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav a:hover,
+    .nav a[aria-current] { color: var(--accent); }
+    /* Small bar under the section you're reading */
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.25s;
+    }
+    .nav a[aria-current]::after { transform: scaleX(1); }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: var(--text-small);
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .header-cta:hover { background: var(--accent-dark); }
+    .header-cta svg.icon { width: 16px; height: 16px; }
+
     /* ===== Hero ===== */
+    /* margin-bottom repeats the 80px gap every section has: .wrap's "margin: 0 auto" would otherwise remove it */
+    .hero { position: relative; isolation: isolate; padding-top: 72px; margin-bottom: 80px; }
+
+    /* The master logo mark, large and faint, behind the hero (same as on the share picture) */
+    .hero__mark {
+      position: absolute;
+      z-index: -1;
+      top: -18px;
+      right: -170px;
+      width: 460px;
+      height: 460px;
+      fill: var(--accent);
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
     .avatar {
       width: 174px;
       height: 174px;
       border-radius: 50%;
       border: 4px solid var(--accent);
       overflow: hidden;
+      background: var(--color-heading);
     }
     .avatar img {
       width: 100%;
@@ -130,19 +278,21 @@
       margin: 28px 0 20px;
     }
 
-    /* Section titles: Heading 2 */
-    .section-title {
-      font-size: var(--text-h2);
-      font-weight: 600;
-      line-height: 1.25;
-      margin: 0 0 20px;
-    }
-
     /* First paragraph under the hero: Lead */
     .intro {
       margin: 0 0 32px;
       font-size: var(--text-lead);
       line-height: 1.5;
+    }
+
+    /* The hero plays in once when the page opens (no JavaScript needed, so it shows straight away) */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .hero > :not(.hero__mark) {
+      animation: rise 0.6s ease both;
+      animation-delay: calc(var(--d, 0) * 70ms);
     }
 
     /* ===== Buttons ===== */
@@ -166,11 +316,19 @@
       border-radius: 8px;
       font-weight: 600;
       text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
     }
     .btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      box-shadow: var(--shadow);
+    }
+
+    /* ===== Section titles: Heading 2 ===== */
+    .section-title {
+      font-size: var(--text-h2);
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0 0 20px;
     }
 
     /* ===== Project cards ===== */
@@ -274,8 +432,7 @@
       text-decoration: none;
       transition: background 0.2s;
     }
-    .project-card__btn:hover { background: #015564; } /* one step darker teal */
-    .project-card__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .project-card__btn:hover { background: var(--accent-dark); }
 
     /* The picture side: grey cuneiform columns on the right edge, the picture on top of them */
     .project-card__media {
@@ -303,6 +460,8 @@
     }
 
     /* ===== Certificates ===== */
+    /* With a mouse: a grid of badges, the name shows on hover.
+       On touch screens and phones: a list with the name always visible (see the end of this file). */
     .certs {
       list-style: none;
       padding: 0;
@@ -318,11 +477,12 @@
       border-radius: 16px;
       overflow: hidden;
       background: var(--card);
+      text-decoration: none;
       transition: transform 0.2s, box-shadow 0.2s;
     }
     .certs a:hover {
       transform: translateY(-3px);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      box-shadow: var(--shadow);
     }
     .certs img {
       width: 100%;
@@ -433,10 +593,12 @@
 
     /* ===== Footer ===== */
     footer {
+      padding-bottom: 40px;
       text-align: center;
       font-size: var(--text-small);
+      color: var(--muted);
     }
-    footer .btn { margin: 0 auto 16px; width: max-content; gap: 10px; height: 48px; }
+    footer .btn { margin: 0 auto 16px; width: max-content; gap: 10px; height: 48px; color: var(--text); }
 
     /* ===== Scroll-in animation ===== */
     .js .reveal {
@@ -451,11 +613,42 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .js .reveal { opacity: 1; transform: none; transition: none; }
+      .hero > * { animation: none !important; }
+    }
+
+    /* ===== Touch screens and phones: certificates as a list, names always visible ===== */
+    @media (hover: none), (max-width: 600px) {
+      .certs { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+      .certs a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        aspect-ratio: auto;
+        padding: 10px 14px 10px 10px;
+        border-radius: 14px;
+      }
+      .certs img { width: 52px; height: 52px; flex-shrink: 0; border-radius: 10px; }
+      .cert-name {
+        position: static;
+        justify-content: flex-start;
+        padding: 0;
+        text-align: left;
+        font-size: var(--text-small);
+        background: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        opacity: 1;
+      }
     }
 
     /* ===== Phones ===== */
     @media (max-width: 600px) {
-      .wrap { padding: 48px 18px 32px; }
+      .wrap { padding: 0 18px; }
+      .hero { padding-top: 48px; }
+      footer { padding-bottom: 32px; }
+      .site-header__inner { padding: 0 18px; }
+      .nav { display: none; } /* phones: name and Resume only; the hero buttons cover the rest */
+      .hero__mark { top: 8px; right: -120px; width: 300px; height: 300px; }
       /* Heading sizes shrink on their own (clamp in :root), so no font sizes here */
       .links { grid-template-columns: 1fr; }
       .project-card { grid-template-columns: 1fr; border-radius: 18px; }
@@ -463,8 +656,6 @@
       .project-card__media img { width: auto; max-width: 100%; max-height: calc(200px * var(--pic-scale, 1)); }
       .project-card__text { padding: 24px 22px 28px; }
       .project-card--text-only .project-card__text { padding-right: 72px; }
-      .certs { grid-template-columns: repeat(3, 1fr); }
-      .cert-name { padding: 5px; font-size: 11px; line-height: 1.3; }
       .contact-card { padding: 28px 22px; border-radius: 18px; }
       /* Seven equal columns, so all icons stay on one row even on narrow phones */
       .socials { display: grid; grid-template-columns: repeat(7, minmax(0, 48px)); gap: 6px; }
@@ -475,18 +666,55 @@
 </head>
 
 <body id="top">
-  <main class="wrap">
+  <!-- Line icons, drawn once here and reused below with <svg class="icon"><use href="#i-..."/></svg> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 16 16"><path d="M7.5 15.5 L1 9 L4 6 V8 L3 9 L5 11 V5 L7 3 V13 H8 V1 L10 3 V11 L12 9 L11 8 V6 L14 9 Z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>  </svg>
+
+  <!-- ===== Top bar ===== -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#top" aria-label="Taha Nawfal, back to top">
+        <svg aria-hidden="true"><use href="#logo"/></svg>
+        Taha Nawfal
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#cert">Certificates</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="header-cta" href="https://drive.google.com/file/d/1yP3SyeIH_EkEir4UDbpHCDDaG3LcVK0i/view" target="_blank" rel="noopener">Resume
+        <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
 
     <!-- ===== Hero ===== -->
-    <section class="reveal">
+    <!-- style="--d: 1, 2, 3..." staggers how each line plays in -->
+    <div class="hero-band">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <svg class="hero__mark" viewBox="0 0 1000 1000" aria-hidden="true">
+        <path d="M 500 944.34 L 118.16 562.5 L 325 355.66 V 461.73 L 224.23 562.5 L 375 713.27 V 305.66 L 475 205.66 V 813.27 L 500 838.27 L 525 813.27 V 55.66 L 625 155.66 V 713.27 L 775.77 562.5 L 675 461.73 V 355.66 L 881.84 562.5 Z"/>
+      </svg>
+
       <div class="avatar">
-        <!-- Your photo: a small 400px copy, so the page loads fast -->
-        <img src="images/profile.jpg" alt="Photo of Taha Nawfal" width="166" height="166">
+        <!-- Your photo: a small 400px copy (WebP, with the JPG for older browsers), so the page loads fast -->
+        <picture>
+          <source srcset="images/profile.webp" type="image/webp">
+          <img src="images/profile.jpg" alt="Photo of Taha Nawfal" width="166" height="166" fetchpriority="high">
+        </picture>
       </div>
 
-      <h1>Hi, I'm Taha Nawfal</h1>
+      <h1 id="hero-title" style="--d: 1">Hi, I'm Taha Nawfal</h1>
 
-      <p class="intro">
+      <p class="intro" style="--d: 2">
         As a Performance Officer at Van Steel, I leverage my skills in SQL, Python, and Tableau to automate data collection,
         transformation, and visualization, supporting strategic decision-making for sales and commercial teams. I hold
         certifications in Data Analytics and Visualization from Google, IBM, and Microsoft in addition to my communication
@@ -495,29 +723,32 @@
         foundation as a Junior Data Engineer.
       </p>
 
-      <ul class="links">
+      <ul class="links" style="--d: 3">
         <li>
           <a class="btn" href="#projects">My Projects
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
           </a>
         </li>
         <li>
           <a class="btn" href="https://drive.google.com/file/d/1yP3SyeIH_EkEir4UDbpHCDDaG3LcVK0i/view" target="_blank" rel="noopener">My Resume
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
           </a>
         </li>
         <li>
           <a class="btn" href="#cert">Certificates
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>
           </a>
         </li>
         <li>
           <a class="btn" href="#contact">Contact Me
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
           </a>
         </li>
       </ul>
     </section>
+    </div>
+
+    <div class="wrap">
 
     <!-- ===== Projects ===== -->
     <!-- To add a project: copy one <article> block, then change the label, title, text, tools, button link and picture.
@@ -526,24 +757,24 @@
          Tool icons go in images/icons/ (excel.svg, power-bi.svg, sql-server.svg ...). A tool whose file
          isn't there yet shows its name instead, and switches to the icon once the file is added.
          No picture yet? Add project-card--text-only to the article's class and leave out the picture block. -->
-    <section id="projects">
-      <h2 class="section-title reveal">My Projects</h2>
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title reveal" id="projects-title">My Projects</h2>
 
       <article class="project-card reveal">
         <div class="project-card__text">
           <p class="project-card__category">Data analytics</p>
           <h3 class="project-card__title">Changing Patterns of Marriage and Divorce in Iraq</h3>
-          <p class="project-card__desc">Using Excel and Power BI, analyzing marriage and divorce trends in Iraq to reveal insights into the numbers and their implications for Iraqi society.</p>
+          <p class="project-card__desc">Analyzed marriage and divorce trends in Iraq with Excel and Power BI, to show what the numbers reveal and what they mean for Iraqi society.</p>
           <ul class="project-card__tools" aria-label="Tools used">
             <li class="tool" data-tip="Excel"><img src="images/icons/excel.svg" alt="Excel" width="22" height="22" onerror="this.parentElement.classList.add('tool--text')"></li>
             <li class="tool" data-tip="Power BI"><img src="images/icons/power-bi.svg" alt="Power BI" width="22" height="22" onerror="this.parentElement.classList.add('tool--text')"></li>
           </ul>
           <a class="project-card__btn" href="https://mavenshowcase.com/project/7173" target="_blank" rel="noopener" aria-label="View Project: Changing Patterns of Marriage and Divorce in Iraq">View Project
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
           </a>
         </div>
         <div class="project-card__media">
-          <img src="images/thumbnails_of_projects/da_marriage_divorce_iraq.webp" alt="" width="620" height="640" loading="lazy">
+          <img src="images/thumbnails_of_projects/da_marriage_divorce_iraq.webp" alt="" width="620" height="640" loading="lazy" decoding="async">
         </div>
       </article>
 
@@ -551,17 +782,17 @@
         <div class="project-card__text">
           <p class="project-card__category">Data analytics</p>
           <h3 class="project-card__title">Unraveling the World of Movies</h3>
-          <p class="project-card__desc">Conducting analysis of movies using Microsoft SQL and Tableau, combining data from the IMDB database and Letterboxd watched movies lists to gain insights into movie details, crews, and viewing habits.</p>
+          <p class="project-card__desc">Combined the IMDb database with Letterboxd watched-movie lists in Microsoft SQL Server, then explored them in Tableau for insights into movie details, crews and viewing habits.</p>
           <ul class="project-card__tools" aria-label="Tools used">
             <li class="tool" data-tip="SQL Server"><img src="images/icons/sql-server.svg" alt="SQL Server" width="22" height="22" onerror="this.parentElement.classList.add('tool--text')"></li>
             <li class="tool" data-tip="Tableau"><img src="images/icons/tableau.svg" alt="Tableau" width="22" height="22" onerror="this.parentElement.classList.add('tool--text')"></li>
           </ul>
           <a class="project-card__btn" href="https://mavenshowcase.com/project/7795" target="_blank" rel="noopener" aria-label="View Project: Unraveling the World of Movies">View Project
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
           </a>
         </div>
         <div class="project-card__media">
-          <img src="images/thumbnails_of_projects/da_watched_movies.webp" alt="" width="541" height="640" loading="lazy">
+          <img src="images/thumbnails_of_projects/da_watched_movies.webp" alt="" width="541" height="640" loading="lazy" decoding="async">
         </div>
       </article>
 
@@ -569,43 +800,46 @@
         <div class="project-card__text">
           <p class="project-card__category">Data analytics</p>
           <h3 class="project-card__title">Kingdoms' Ranks</h3>
-          <p class="project-card__desc">Examining kingdom power and ranking trends in KVK events in the Rise of Kingdoms strategy game, utilizing data from 1,093 rankings to explore power, tiers, efficiency, and KP factors for a deeper understanding of kingdom performance and dynamics during competitive battles.</p>
+          <p class="project-card__desc">Examined 1,093 kingdom rankings from KvK events in the strategy game Rise of Kingdoms, comparing power, tiers, efficiency and kill points to understand how kingdoms perform in competitive battles.</p>
           <ul class="project-card__tools" aria-label="Tools used">
             <li class="tool" data-tip="Google Sheets"><img src="images/icons/google-sheets.svg" alt="Google Sheets" width="22" height="22" onerror="this.parentElement.classList.add('tool--text')"></li>
           </ul>
           <a class="project-card__btn" href="https://docs.google.com/spreadsheets/d/1DlQFIkFYxvTKWwhEd3pwCERS8hZe22kiZNkM49Gg5B4/edit?usp=sharing" target="_blank" rel="noopener" aria-label="View Project: Kingdoms' Ranks">View Project
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
           </a>
         </div>
         <div class="project-card__media">
-          <img style="--pic-scale: 1.25" src="images/thumbnails_of_projects/da_rok_kingdoms.webp" alt="" width="545" height="640" loading="lazy">
+          <img style="--pic-scale: 1.25" src="images/thumbnails_of_projects/da_rok_kingdoms.webp" alt="" width="545" height="640" loading="lazy" decoding="async">
         </div>
       </article>
 
-      <article class="project-card reveal project-card--text-only">
+      <article class="project-card reveal">
         <div class="project-card__text">
           <p class="project-card__category">Data analytics</p>
           <h3 class="project-card__title">Trends in US Data Jobs</h3>
-          <p class="project-card__desc">Analyzing data job postings across the United States using Python to uncover trends in job demand, skill requirements, and salary ranges, providing insights about data roles.</p>
+          <p class="project-card__desc">Analyzed data job postings across the United States with Python, uncovering trends in demand, required skills and salary ranges for data roles.</p>
           <ul class="project-card__tools" aria-label="Tools used">
             <li class="tool" data-tip="Python"><img src="images/icons/python.svg" alt="Python" width="22" height="22" onerror="this.parentElement.classList.add('tool--text')"></li>
           </ul>
           <a class="project-card__btn" href="https://github.com/tahanawfal/Data_Analytics_Project" target="_blank" rel="noopener" aria-label="View Project: Trends in US Data Jobs">View Project
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
           </a>
+        </div>
+        <div class="project-card__media">
+          <img style="--pic-scale: 1.2" src="images/thumbnails_of_projects/da_us_data_jobs.webp" alt="" width="640" height="588" loading="lazy" decoding="async">
         </div>
       </article>
 
-      <article class="project-card reveal project-card--text-only">
+      <article class="project-card project-card--text-only reveal">
         <div class="project-card__text">
           <p class="project-card__category">Data analytics</p>
-          <h3 class="project-card__title">Additional Projects</h3>
-          <p class="project-card__desc">Dive into an array of projects hosted on Tableau, demonstrating a wide range of analytical techniques and insights beyond the main showcased work.</p>
+          <h3 class="project-card__title">More Projects on Tableau Public</h3>
+          <p class="project-card__desc">More dashboards and analyses on my Tableau Public profile, showing a wider range of techniques beyond the projects above.</p>
           <ul class="project-card__tools" aria-label="Tools used">
             <li class="tool" data-tip="Tableau"><img src="images/icons/tableau.svg" alt="Tableau" width="22" height="22" onerror="this.parentElement.classList.add('tool--text')"></li>
           </ul>
-          <a class="project-card__btn" href="https://public.tableau.com/app/profile/tahanawfal/vizzes" target="_blank" rel="noopener" aria-label="View Projects: Additional Projects">View Projects
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <a class="project-card__btn" href="https://public.tableau.com/app/profile/tahanawfal/vizzes" target="_blank" rel="noopener" aria-label="View Projects on Tableau Public">View Projects
+            <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
           </a>
         </div>
       </article>
@@ -613,45 +847,45 @@
 
     <!-- ===== Certificates ===== -->
     <!-- Badge images load from Carrd for now. Save them in an images/ folder and update each src to keep them after Carrd. -->
-    <section id="cert" class="reveal">
-      <h2 class="section-title">My Certificates</h2>
+    <section id="cert" class="reveal" aria-labelledby="cert-title">
+      <h2 class="section-title" id="cert-title">My Certificates</h2>
       <ul class="certs">
         <li><a href="https://learn.dataexpert.io/certification/tahanawfal/yt-bootcamp-completion" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/a8b9837c.png?v=a5c66574" alt="" loading="lazy">
-          <span class="cert-name">Data Expert.io Data Engineering Boot Camp: Community Edition</span></a></li>
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/a8b9837c.png?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
+          <span class="cert-name">DataExpert.io Data Engineering Boot Camp: Community Edition</span></a></li>
         <li><a href="https://www.coursera.org/account/accomplishments/badge/b3Tsupz9T6m07Lqc_a-pow" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/d59563e1.png?v=a5c66574" alt="" loading="lazy">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/d59563e1.png?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
           <span class="cert-name">IBM Data Engineering Professional Certificate</span></a></li>
         <li><a href="https://www.credly.com/badges/937eb6fb-2f52-49d6-b1d5-8ae7ad97220d/" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/85e63b01.png?v=a5c66574" alt="" loading="lazy">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/85e63b01.png?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
           <span class="cert-name">McKinsey.org Forward Program</span></a></li>
         <li><a href="https://www.credly.com/badges/0bf79870-fdda-477d-9372-06cd5aea2565/public_url" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/28aa3869.jpg?v=a5c66574" alt="" loading="lazy">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/28aa3869.jpg?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
           <span class="cert-name">Google Advanced Data Analytics Specialization</span></a></li>
         <li><a href="https://www.credly.com/badges/b1b29f7a-343a-42b7-8a81-68539d4bcc0e/public_url" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/8d49406d.jpg?v=a5c66574" alt="" loading="lazy">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/8d49406d.jpg?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
           <span class="cert-name">Microsoft Power BI Data Analyst Professional</span></a></li>
         <li><a href="https://www.credly.com/badges/3cda4dcb-e803-4cf4-b4d3-aa3a3e2414d9/public_url" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/77d75d60.jpg?v=a5c66574" alt="" loading="lazy">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/77d75d60.jpg?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
           <span class="cert-name">Google Data Analytics Specialization</span></a></li>
         <li><a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Accenture%20North%20America/hzmoNKtzvAzXsEqx8_Accenture%20North%20America_6TXfgeKYJYCaQD3z6_1696357153192_completion_certificate.pdf" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/6952aa82.jpg?v=a5c66574" alt="" loading="lazy">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/6952aa82.jpg?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
           <span class="cert-name">Data Analytics and Visualization Job Simulation (Accenture)</span></a></li>
         <li><a href="https://re-coded.thinkific.com/certificates/armnfqe66q" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/17a9083e.jpg?v=a5c66574" alt="" loading="lazy">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/17a9083e.jpg?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
           <span class="cert-name">Introduction to Data (Re:Coded)</span></a></li>
         <li><a href="https://drive.google.com/file/d/1hkrcc2qmcFTYCEZQaR1ftIUnZ_wwFgWx/view?usp=sharing" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/c521e2df.png?v=a5c66574" alt="" loading="lazy">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/c521e2df.png?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
           <span class="cert-name">Wikidata Training</span></a></li>
         <li><a href="https://makers.thinkific.com/certificates/zbx2i4s4zg" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/0f56cd54.jpg?v=a5c66574" alt="" loading="lazy">
+          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/0f56cd54.jpg?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
           <span class="cert-name">Building Graphic Design Careers</span></a></li>
       </ul>
     </section>
 
     <!-- ===== Contact ===== -->
-    <section id="contact" class="reveal">
-      <h2 class="section-title">Get in Touch</h2>
+    <section id="contact" class="reveal" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">Contact Me</h2>
       <div class="contact-card">
         <p class="contact-text">Have a role, a project or a data question in mind? Send me an email or connect with me on any of these platforms. I'd be glad to hear from you.</p>
 
@@ -662,16 +896,16 @@
           <!-- Icons from Simple Icons (simpleicons.org, free to use). aria-label is what screen readers say. -->
           <li><a href="https://linkedin.com/in/tahanawfal" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn" style="--brand: #0a66c2">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
-        <li><a href="https://discord.com/users/tahanawfal" target="_blank" rel="noopener" aria-label="Discord: tahanawfal" data-tip="Discord: tahanawfal" style="--brand: #5865f2">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></li>
           <li><a href="https://github.com/tahanawfal" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub" style="--brand: #181717">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.930 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
-        <li><a href="https://tahanawfal.substack.com/" target="_blank" rel="noopener" aria-label="Substack" data-tip="Substack" style="--brand: #ff6719">
+          <li><a href="https://leetcode.com/u/tahanawfal/" target="_blank" rel="noopener" aria-label="LeetCode" data-tip="LeetCode" style="--brand: #ffa116">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg></a></li>
+          <li><a href="https://tahanawfal.substack.com/" target="_blank" rel="noopener" aria-label="Substack" data-tip="Substack" style="--brand: #ff6719">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a></li>
           <li><a href="https://public.tableau.com/app/profile/tahanawfal" target="_blank" rel="noopener" aria-label="Tableau Public" data-tip="Tableau Public" style="--brand: #0b5cab">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.654.174V2.377H9.682v.58h1.972V5.16h.696V2.957h1.970v-.58h-1.970V.174h-.348zm6.03 2.262l-.002 1.623v1.623h-2.957v.927h2.957v3.188H18.725l.011-1.582.020-1.576 1.465-.020 1.460-.010v-.927H18.728V2.436h-.522zm-12.407.06V5.686H2.291v.925H5.277V9.801h.985V6.610h3.013v-.925H6.262V2.496H5.770zm6.086 5.27v3.593H8.060v1.188h3.304v3.596h1.280v-3.596H15.953v-1.188H12.643V7.766h-.637zm9.721 1.550v2.221h-2.012v.811h2.012v2.261h.887v-2.261H24v-.811h-2.029V9.317h-.422zm-19.111.131V11.621H0v.621H1.973v2.194H2.640v-2.194h2v-.620H2.609V9.446h-.318zm15.709 4.516v3.254h-3.016v.927h3.016v3.217h1.072v-3.216H21.740v-.928H18.754v-3.254h-.533zm-12.463.008v3.246H2.262v.928h2.957v3.189H6.320v-3.189h2.955v-.928H6.320V13.970h-.550zm6.316 4.578l.002 1.103v1.100H9.566v.812h1.971v2.262h.928l.012-1.119.017-1.143H14.463v-.812h-2V18.549h-.465z"/></svg></a></li>
-          <li><a href="https://leetcode.com/u/tahanawfal/" target="_blank" rel="noopener" aria-label="LeetCode" data-tip="LeetCode" style="--brand: #ffa116">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg></a></li>
+          <li><a href="https://discord.com/users/tahanawfal" target="_blank" rel="noopener" aria-label="Discord: tahanawfal" data-tip="Discord: tahanawfal" style="--brand: #5865f2">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></li>
         </ul>
       </div>
     </section>
@@ -679,25 +913,64 @@
     <!-- ===== Footer ===== -->
     <footer>
       <a class="btn" href="#top">Top
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
       </a>
-      <p>&copy; Taha Nawfal</p>
+      <p>&copy; <span id="year">2026</span> Taha Nawfal</p>
     </footer>
 
+    </div>
   </main>
 
   <script>
-    // Fade each section in the first time it scrolls into view
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
+    (() => {
+      const canObserve = 'IntersectionObserver' in window;
 
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+      // 1. Fade each section in the first time it scrolls into view
+      //    (very old browsers without IntersectionObserver just show everything)
+      const reveals = document.querySelectorAll('.reveal');
+      if (canObserve) {
+        const revealer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        reveals.forEach((el) => revealer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
+      }
+
+      // 2. Slide the top bar in once the hero buttons have scrolled off the top of the screen
+      const header = document.querySelector('.site-header');
+      const heroLinks = document.querySelector('.hero .links');
+      if (canObserve) {
+        new IntersectionObserver(([entry]) => {
+          header.classList.toggle('is-visible', !entry.isIntersecting && entry.boundingClientRect.top < 0);
+        }).observe(heroLinks);
+      } else {
+        header.classList.add('is-visible');
+      }
+
+      // 3. In the top bar, mark the section you're reading
+      const navLinks = document.querySelectorAll('.nav a');
+      if (canObserve) {
+        const spy = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach((link) => {
+              if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'true');
+              else link.removeAttribute('aria-current');
+            });
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' }); // a thin line across the middle of the screen
+        navLinks.forEach((link) => spy.observe(document.querySelector(link.hash)));
+      }
+
+      // 4. This year in the footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
   </script>
 </body>
 </html>
