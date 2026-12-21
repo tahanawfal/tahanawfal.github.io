@@ -442,6 +442,7 @@
       padding: 32px 32px 32px 0;
       background: url("images/brand/cuneiform-columns-grey-for-light-backgrounds.svg") right top / auto 100% no-repeat;
     }
+    .project-card__media picture { display: contents; } /* the <img> inside keeps the sizing rules below */
     /* A picture whose drawing looks small can be enlarged on its own: style="--pic-scale: 1.25" */
     .project-card__media img {
       display: block;
@@ -460,58 +461,105 @@
     }
 
     /* ===== Certificates ===== */
-    /* With a mouse: a grid of badges, the name shows on hover.
-       On touch screens and phones: a list with the name always visible (see the end of this file). */
+    /* Each issuer's logo stays in its own colours and stays small: teal is only on the links.
+       Most logos load from their source sites; images/logos/ holds the copies we keep ourselves. */
     .certs {
       list-style: none;
       padding: 0;
       margin: 0;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
       gap: 12px;
     }
-    .certs a {
-      position: relative;
-      display: block;
-      aspect-ratio: 1;
-      border-radius: 16px;
-      overflow: hidden;
+
+    /* Featured certificate: logo, name, issuer and date, then a link to the certificate */
+    .cert-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 24px;
       background: var(--card);
+      border-radius: 16px;
+    }
+    /* Logos are 32px tall in a 48px band, so every card's title starts at the same height.
+       A logo whose drawing looks small (lots of empty space, or small text beside a mark)
+       can be enlarged alone with style="--logo-scale: 1.4" on its <img>: up to 1.5 fits the band. */
+    .cert-card__logo {
+      display: block;
+      height: calc(32px * var(--logo-scale, 1));
+      width: auto;
+      max-width: 220px;
+      object-fit: contain;
+      object-position: left center;
+      margin: calc((48px - 32px * var(--logo-scale, 1)) / 2) 0 calc(18px + (48px - 32px * var(--logo-scale, 1)) / 2);
+    }
+    .cert-card__title {
+      margin: 0 0 6px;
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .cert-card__meta {
+      margin: 0 0 18px;
+      font-size: var(--text-small);
+      color: var(--muted);
+    }
+    .cert-card__link {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--text-small);
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .cert-card__link:hover { color: var(--accent-dark); text-decoration: underline; }
+    .cert-card__link svg.icon { width: 16px; height: 16px; }
+
+    /* The smaller groups under the cards: "Learning now" and "Also completed", one row each */
+    .certs-subtitle {
+      margin: 36px 0 14px;
+      font-size: var(--text-h3);
+    }
+    .cert-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      height: 100%;
+      padding: 14px 16px;
+      background: var(--card);
+      border-radius: 14px;
       text-decoration: none;
       transition: transform 0.2s, box-shadow 0.2s;
     }
-    .certs a:hover {
-      transform: translateY(-3px);
+    a.cert-row:hover,
+    a.cert-row:focus-visible {
+      transform: translateY(-2px);
       box-shadow: var(--shadow);
     }
-    .certs img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    /* Wide logos fill an 80 x 28 slot. Square ones are 40 x 40, so they look as big as the wide ones,
+       and sit in the middle of the same 80px slot, so the names line up */
+    .cert-row__logo {
+      flex-shrink: 0;
+      width: 80px;
+      height: 28px;
+      object-fit: contain;
+      transform: scale(var(--logo-scale, 1)); /* style="--logo-scale: 1.2" enlarges one logo */
     }
-    /* Certificate name: hidden until hover, then shown on frosted (blurred) glass */
-    .cert-name {
-      position: absolute;
-      inset: 0;
+    .cert-row__logo--square { width: 40px; height: 40px; margin: 0 20px; border-radius: 8px; }
+    /* A picture with empty space on its sides (like Credly's badge thumbnails): fill the box and trim the sides */
+    .cert-row__logo--crop { object-fit: cover; }
+    .cert-row__text {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-      overflow: hidden;
-      text-align: center;
-      font-size: var(--text-label);
-      font-weight: 600;
-      line-height: 1.35;
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.7);
-      -webkit-backdrop-filter: blur(6px); /* Safari */
-      backdrop-filter: blur(6px);
-      opacity: 0;
-      transition: opacity 0.25s;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.4;
     }
-    .certs a:hover .cert-name,
-    .certs a:focus-visible .cert-name { opacity: 1; }
+    .cert-row__title { font-size: var(--text-small); font-weight: 600; }
+    .cert-row__meta { font-size: var(--text-label); color: var(--muted); }
 
     /* ===== Contact ===== */
     .contact-card {
@@ -530,8 +578,7 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-    /* Round icon buttons: gray circle, turns the platform's own color on hover.
-       Each link sets its color with style="--brand: #..." in the HTML. */
+    /* Round icon buttons: gray circle, turns the brand teal (--accent) on hover. */
     .socials a {
       position: relative;
       display: flex;
@@ -545,7 +592,7 @@
     }
     .socials a:hover,
     .socials a:focus-visible {
-      background: var(--brand, var(--accent));
+      background: var(--accent);
       color: #fff;
       transform: translateY(-3px);
     }
@@ -614,31 +661,6 @@
       html { scroll-behavior: auto; }
       .js .reveal { opacity: 1; transform: none; transition: none; }
       .hero > * { animation: none !important; }
-    }
-
-    /* ===== Touch screens and phones: certificates as a list, names always visible ===== */
-    @media (hover: none), (max-width: 600px) {
-      .certs { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
-      .certs a {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        aspect-ratio: auto;
-        padding: 10px 14px 10px 10px;
-        border-radius: 14px;
-      }
-      .certs img { width: 52px; height: 52px; flex-shrink: 0; border-radius: 10px; }
-      .cert-name {
-        position: static;
-        justify-content: flex-start;
-        padding: 0;
-        text-align: left;
-        font-size: var(--text-small);
-        background: none;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-        opacity: 1;
-      }
     }
 
     /* ===== Phones ===== */
@@ -752,7 +774,8 @@
 
     <!-- ===== Projects ===== -->
     <!-- To add a project: copy one <article> block, then change the label, title, text, tools, button link and picture.
-         Pictures go in images/thumbnails_of_projects/: no words in the picture, transparent background, WebP or PNG.
+         Pictures go in images/thumbnails_of_projects/: no words in the picture, transparent background, 640px on the long side.
+         Save each one twice: name.avif (small, for modern browsers) and name.webp (backup for older ones).
          A drawing that looks small next to the others can be enlarged: style="--pic-scale: 1.25" on its <img>.
          Tool icons go in images/icons/ (excel.svg, power-bi.svg, sql-server.svg ...). A tool whose file
          isn't there yet shows its name instead, and switches to the icon once the file is added.
@@ -774,7 +797,10 @@
           </a>
         </div>
         <div class="project-card__media">
-          <img src="images/thumbnails_of_projects/da_marriage_divorce_iraq.webp" alt="" width="620" height="640" loading="lazy" decoding="async">
+          <picture>
+            <source srcset="images/thumbnails_of_projects/da_marriage_divorce_iraq.avif" type="image/avif">
+            <img src="images/thumbnails_of_projects/da_marriage_divorce_iraq.webp" alt="" width="620" height="640" loading="lazy" decoding="async">
+          </picture>
         </div>
       </article>
 
@@ -792,7 +818,10 @@
           </a>
         </div>
         <div class="project-card__media">
-          <img src="images/thumbnails_of_projects/da_watched_movies.webp" alt="" width="541" height="640" loading="lazy" decoding="async">
+          <picture>
+            <source srcset="images/thumbnails_of_projects/da_watched_movies.avif" type="image/avif">
+            <img src="images/thumbnails_of_projects/da_watched_movies.webp" alt="" width="541" height="640" loading="lazy" decoding="async">
+          </picture>
         </div>
       </article>
 
@@ -809,7 +838,10 @@
           </a>
         </div>
         <div class="project-card__media">
-          <img style="--pic-scale: 1.25" src="images/thumbnails_of_projects/da_rok_kingdoms.webp" alt="" width="545" height="640" loading="lazy" decoding="async">
+          <picture>
+            <source srcset="images/thumbnails_of_projects/da_rok_kingdoms.avif" type="image/avif">
+            <img style="--pic-scale: 1.25" src="images/thumbnails_of_projects/da_rok_kingdoms.webp" alt="" width="557" height="640" loading="lazy" decoding="async">
+          </picture>
         </div>
       </article>
 
@@ -826,7 +858,10 @@
           </a>
         </div>
         <div class="project-card__media">
-          <img style="--pic-scale: 1.2" src="images/thumbnails_of_projects/da_us_data_jobs.webp" alt="" width="640" height="588" loading="lazy" decoding="async">
+          <picture>
+            <source srcset="images/thumbnails_of_projects/da_us_data_jobs.avif" type="image/avif">
+            <img style="--pic-scale: 1.2" src="images/thumbnails_of_projects/da_us_data_jobs.webp" alt="" width="640" height="588" loading="lazy" decoding="async">
+          </picture>
         </div>
       </article>
 
@@ -846,40 +881,67 @@
     </section>
 
     <!-- ===== Certificates ===== -->
-    <!-- Badge images load from Carrd for now. Save them in an images/ folder and update each src to keep them after Carrd. -->
+    <!-- Kept in step with the "My certificates" sheet (its Website pick column).
+         Featured: one card each. "Learning now" and "Also completed": one row each.
+         To add one, copy a card or a row, then change the link, the logo, the name and the date.
+         Logos stay in their own colours. A square logo's row image takes the class cert-row__logo--square. -->
     <section id="cert" class="reveal" aria-labelledby="cert-title">
       <h2 class="section-title" id="cert-title">My Certificates</h2>
+
       <ul class="certs">
-        <li><a href="https://learn.dataexpert.io/certification/tahanawfal/yt-bootcamp-completion" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/a8b9837c.png?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
-          <span class="cert-name">DataExpert.io Data Engineering Boot Camp: Community Edition</span></a></li>
-        <li><a href="https://www.coursera.org/account/accomplishments/badge/b3Tsupz9T6m07Lqc_a-pow" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/d59563e1.png?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
-          <span class="cert-name">IBM Data Engineering Professional Certificate</span></a></li>
-        <li><a href="https://www.credly.com/badges/937eb6fb-2f52-49d6-b1d5-8ae7ad97220d/" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/85e63b01.png?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
-          <span class="cert-name">McKinsey.org Forward Program</span></a></li>
-        <li><a href="https://www.credly.com/badges/0bf79870-fdda-477d-9372-06cd5aea2565/public_url" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/28aa3869.jpg?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
-          <span class="cert-name">Google Advanced Data Analytics Specialization</span></a></li>
-        <li><a href="https://www.credly.com/badges/b1b29f7a-343a-42b7-8a81-68539d4bcc0e/public_url" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/8d49406d.jpg?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
-          <span class="cert-name">Microsoft Power BI Data Analyst Professional</span></a></li>
-        <li><a href="https://www.credly.com/badges/3cda4dcb-e803-4cf4-b4d3-aa3a3e2414d9/public_url" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/77d75d60.jpg?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
-          <span class="cert-name">Google Data Analytics Specialization</span></a></li>
-        <li><a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Accenture%20North%20America/hzmoNKtzvAzXsEqx8_Accenture%20North%20America_6TXfgeKYJYCaQD3z6_1696357153192_completion_certificate.pdf" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/6952aa82.jpg?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
-          <span class="cert-name">Data Analytics and Visualization Job Simulation (Accenture)</span></a></li>
-        <li><a href="https://re-coded.thinkific.com/certificates/armnfqe66q" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/17a9083e.jpg?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
-          <span class="cert-name">Introduction to Data (Re:Coded)</span></a></li>
-        <li><a href="https://drive.google.com/file/d/1hkrcc2qmcFTYCEZQaR1ftIUnZ_wwFgWx/view?usp=sharing" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/c521e2df.png?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
-          <span class="cert-name">Wikidata Training</span></a></li>
-        <li><a href="https://makers.thinkific.com/certificates/zbx2i4s4zg" target="_blank" rel="noopener">
-          <img src="https://tahanawfal.carrd.co/assets/images/gallery02/0f56cd54.jpg?v=a5c66574" alt="" width="247" height="247" loading="lazy" decoding="async">
-          <span class="cert-name">Building Graphic Design Careers</span></a></li>
+        <li class="cert-card">
+          <img class="cert-card__logo" style="--logo-scale: 1.45" src="https://content.techcreator.io/dataexpert-wordmark.svg" alt="" loading="lazy" decoding="async">
+          <h3 class="cert-card__title">Data Engineering Boot Camp: Community Edition</h3>
+          <p class="cert-card__meta">DataExpert.io · Dec 2025</p>
+          <a class="cert-card__link" href="https://learn.dataexpert.io/certification/tahanawfal/yt-bootcamp-completion" target="_blank" rel="noopener" aria-label="View certificate: DataExpert.io Data Engineering Boot Camp">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </li>
+        <li class="cert-card">
+          <img class="cert-card__logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/IBM_logo.svg" alt="" loading="lazy" decoding="async">
+          <h3 class="cert-card__title">IBM Data Engineering Professional Certificate</h3>
+          <p class="cert-card__meta">IBM · Nov 2025</p>
+          <a class="cert-card__link" href="https://www.coursera.org/account/accomplishments/badge/b3Tsupz9T6m07Lqc_a-pow" target="_blank" rel="noopener" aria-label="View certificate: IBM Data Engineering">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </li>
+        <li class="cert-card">
+          <img class="cert-card__logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Microsoft_logo_%282012%29.svg" alt="" loading="lazy" decoding="async">
+          <h3 class="cert-card__title">Microsoft Power BI Data Analyst Professional Certificate</h3>
+          <p class="cert-card__meta">Microsoft · May 2025</p>
+          <a class="cert-card__link" href="https://www.credly.com/badges/b1b29f7a-343a-42b7-8a81-68539d4bcc0e/public_url" target="_blank" rel="noopener" aria-label="View certificate: Microsoft Power BI Data Analyst">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </li>
+        <li class="cert-card">
+          <img class="cert-card__logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Google_2026_logo.svg" alt="" loading="lazy" decoding="async">
+          <h3 class="cert-card__title">Google Advanced Data Analytics Professional Certificate</h3>
+          <p class="cert-card__meta">Google · Jun 2023</p>
+          <a class="cert-card__link" href="https://www.credly.com/badges/0bf79870-fdda-477d-9372-06cd5aea2565/public_url" target="_blank" rel="noopener" aria-label="View certificate: Google Advanced Data Analytics">View certificate <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        </li>
+      </ul>
+
+      <h3 class="certs-subtitle">Learning now</h3>
+      <ul class="certs">
+        <li><div class="cert-row">
+          <img class="cert-row__logo" src="images/logos/re-coded.png" alt="" loading="lazy" decoding="async">
+          <span class="cert-row__text"><span class="cert-row__title">SOURCE CODE: Being Human in the Age of AI</span><span class="cert-row__meta">Re:Coded · One of 52 developers chosen in Iraq · Ends Jan 2027</span></span></div></li>
+        <li><div class="cert-row">
+          <img class="cert-row__logo cert-row__logo--square" style="--logo-scale: 1.6" src="https://d2vvqscadf4c1f.cloudfront.net/vz7d3KSRSQ6tfzXoQJfE_LABlogoCircularSmall.png" alt="" loading="lazy" decoding="async">
+          <span class="cert-row__text"><span class="cert-row__title">100 Days of Code: The Complete Python Pro Bootcamp</span><span class="cert-row__meta">Dr. Angela Yu · In progress</span></span></div></li>
+        <li><div class="cert-row">
+          <img class="cert-row__logo cert-row__logo--square" style="--logo-scale: 1.25" src="https://github.com/DataTalksClub.png?size=96" alt="" loading="lazy" decoding="async">
+          <span class="cert-row__text"><span class="cert-row__title">Data Engineering Zoomcamp 2027</span><span class="cert-row__meta">DataTalks.Club · Starts Jan 2027</span></span></div></li>
+      </ul>
+
+      <h3 class="certs-subtitle">Also completed</h3>
+      <ul class="certs">
+        <li><a class="cert-row" href="https://www.credly.com/badges/937eb6fb-2f52-49d6-b1d5-8ae7ad97220d/" target="_blank" rel="noopener" aria-label="View certificate: McKinsey.org Forward Program">
+          <img class="cert-row__logo cert-row__logo--square cert-row__logo--crop" src="https://images.credly.com/images/94f4180f-4139-4529-9cd1-c5ae95b12f5f/linkedin_thumb_blob" alt="" loading="lazy" decoding="async">
+          <span class="cert-row__text"><span class="cert-row__title">McKinsey.org Forward Program</span><span class="cert-row__meta">McKinsey.org · Jul 2025</span></span></a></li>
+        <li><a class="cert-row" href="https://ude.my/UC-91647eb0-7a77-4722-a076-3cddf54e5758" target="_blank" rel="noopener" aria-label="View certificate: Learn to Code in Google Sheets in Less Than 1 Hour">
+          <img class="cert-row__logo cert-row__logo--square" src="images/logos/better-sheets.png" alt="" loading="lazy" decoding="async">
+          <span class="cert-row__text"><span class="cert-row__title">Learn to Code in Google Sheets in Less Than 1 Hour</span><span class="cert-row__meta">Better Sheets · Apr 2025</span></span></a></li>
+        <li><a class="cert-row" href="https://drive.google.com/file/d/1hkrcc2qmcFTYCEZQaR1ftIUnZ_wwFgWx/view?usp=sharing" target="_blank" rel="noopener" aria-label="View certificate: Wikidata Training">
+          <img class="cert-row__logo cert-row__logo--square" src="https://commons.wikimedia.org/wiki/Special:FilePath/Wikimedia-logo.svg" alt="" loading="lazy" decoding="async">
+          <span class="cert-row__text"><span class="cert-row__title">Wikidata Training</span><span class="cert-row__meta">Wikimedia Iraq · Dec 2024</span></span></a></li>
+        <li><a class="cert-row" href="https://www.credly.com/badges/3cda4dcb-e803-4cf4-b4d3-aa3a3e2414d9/public_url" target="_blank" rel="noopener" aria-label="View certificate: Google Data Analytics Professional Certificate">
+          <img class="cert-row__logo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Google_2026_logo.svg" alt="" loading="lazy" decoding="async">
+          <span class="cert-row__text"><span class="cert-row__title">Google Data Analytics Professional Certificate</span><span class="cert-row__meta">Google · Jan 2023</span></span></a></li>
       </ul>
     </section>
 
